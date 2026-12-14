@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#182b1d">
+<title>Um presente para você</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+:root{--grass:#579b36;--grass2:#78b84c;--dirt:#79502f;--dirt2:#98643a;--dark:#18251c;--panel:#c6c6c6;--purple:#9b72df;--ink:#242424;--gold:#f4d36b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#18251c;color:#fff;font-family:'VT323',monospace;font-size:22px;image-rendering:pixelated;overflow-x:hidden}
+.sky{position:fixed;inset:0;background:linear-gradient(#15283b 0%,#344c55 52%,#263d25 53%,#172819 100%);z-index:-3}
+.sun{position:fixed;top:8%;right:12%;width:54px;height:54px;background:#f4d36b;box-shadow:0 0 0 8px #f4d36b22,0 0 45px #f4d36b66;z-index:-2}
+.cloud{position:fixed;width:90px;height:22px;background:#d9e1d8;top:18%;left:8%;box-shadow:20px -13px #d9e1d8,43px 0 #d9e1d8,130px 30px #c7d4d0,150px 17px #c7d4d0;opacity:.75;z-index:-2}
+.land{position:fixed;bottom:0;left:0;right:0;height:100px;background:repeating-linear-gradient(90deg,#477e2c 0 32px,#508b31 32px 64px);border-top:12px solid #68aa3e;z-index:-1}
+.land:after{content:"";position:absolute;top:12px;left:0;right:0;height:100px;background:repeating-linear-gradient(90deg,#79502f 0 32px,#875936 32px 64px);background-size:64px 64px}
+main{width:min(760px,94vw);margin:0 auto;padding:30px 0 140px;text-align:center}
+.pixel{font-family:'Press Start 2P',monospace;line-height:1.7;text-shadow:3px 3px #26301e}
+h1{font-size:clamp(17px,4vw,26px);color:#fff2bd;margin:18px 0 8px}
+.kicker{font:10px 'Press Start 2P';color:#d8f0c2;line-height:1.8}
+.sub{font-size:27px;color:#e4eadf;margin:8px 0 24px}
+.frame{background:#c6c6c6;border:4px solid #fff;border-right-color:#555;border-bottom-color:#555;box-shadow:0 0 0 4px #303030,8px 10px 0 #101810;padding:18px;color:#242424;margin:24px auto;max-width:620px}
+.frame-inner{border:3px solid #555;border-right-color:#fff;border-bottom-color:#fff;padding:18px}
+.book-scene{height:230px;display:grid;place-items:center;position:relative;margin:10px auto}
+.enchant-table{position:absolute;bottom:22px;width:180px;height:64px;background:#563b6c;border:8px solid #342542;box-shadow:inset 0 8px #76508e}
+.enchant-table:before{content:"";position:absolute;top:-18px;left:-8px;width:180px;height:18px;background:#9b72df;border:4px solid #342542}
+.book{position:absolute;top:15px;width:112px;height:78px;background:#6e3f9e;border:7px solid #30213f;transform:rotate(-8deg);box-shadow:inset 0 0 0 5px #c39aee,8px 8px 0 #17121f;animation:float 2.5s steps(4) infinite}
+.book:before{content:"";position:absolute;left:48px;top:0;bottom:0;width:7px;background:#d9b5ff}
+.book:after{content:"✦";position:absolute;inset:15px 0;color:#ffe78c;font-size:32px;text-shadow:3px 3px #5b397c}
+@keyframes float{50%{transform:translateY(-9px) rotate(4deg)}}
+.grassbar{height:18px;background:repeating-linear-gradient(90deg,#5d9d38 0 18px,#70b344 18px 36px);border:3px solid #263d25;margin:0 auto 18px;max-width:620px}
+button{font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.8;padding:14px 16px;color:white;background:#777;border:4px solid #eee;border-right-color:#333;border-bottom-color:#333;box-shadow:0 4px 0 #171717;cursor:pointer}
+button:hover{background:#8c8c8c;transform:translateY(-2px)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #171717}
+button:disabled{opacity:.45;cursor:not-allowed}
+.green{background:#4e8d32;border-color:#a5d77a #234a1c #234a1c #a5d77a}
+.green:hover{background:#61a83e}
+.purple{background:#68448f;border-color:#c6a6ed #34214a #34214a #c6a6ed}
+.hidden{display:none!important}
+.achievement{max-width:610px;margin:24px auto;background:#242424eF;border:3px solid #777;box-shadow:0 0 0 3px #161616;padding:20px;text-align:left;display:flex;gap:16px;align-items:center}
+.ach-icon{width:58px;height:58px;flex:0 0 58px;background:#69458f;border:5px solid #c8a6f0;display:grid;place-items:center;font-size:34px;box-shadow:inset 0 0 0 4px #3c2853}
+.ach-label{font:9px 'Press Start 2P';color:#b5b5b5;line-height:1.8}
+.ach-title{font:12px 'Press Start 2P';color:#fff1ad;line-height:1.8;margin:5px 0}
+.ach-desc{font-size:23px;line-height:1.25;color:#eee}
+.book-page{background:#e9d7a7;color:#493a28;border:8px solid #704b2d;box-shadow:inset 0 0 0 4px #b58b55,7px 8px 0 #161616;padding:22px;text-align:left;min-height:300px;position:relative}
+.book-page:before{content:"";position:absolute;top:0;bottom:0;left:22px;width:3px;background:#c5a578}
+.book-page h2{text-align:center;font:12px 'Press Start 2P';line-height:1.9;color:#67438a;margin:4px 0 22px}
+.book-page p{font-size:25px;line-height:1.3;margin:0 0 14px;padding-left:12px}
+.page-count{text-align:center;font-size:20px;color:#7a6347;margin-top:12px}
+.row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.note{font-size:19px;color:#e4eadf;line-height:1.3}
+.inventory{display:flex;justify-content:center;gap:6px;margin:18px auto}
+.slot{width:42px;height:42px;background:#8b8b8b;border:3px solid #dedede;border-right-color:#444;border-bottom-color:#444;display:grid;place-items:center;font-size:24px}
+footer{font-size:18px;color:#d4e7c4;margin-top:25px}
+@media(max-width:500px){main{padding-top:22px}.frame{padding:10px}.frame-inner{padding:12px}.book-page{padding:18px 12px 18px 28px}.book-page p{font-size:23px}.achievement{padding:12px;gap:10px}.ach-title{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="sky"></div><div class="sun"></div><div class="cloud"></div><div class="land"></div>
+<main>
+  <div class="kicker">[ UM ITEM RARO FOI ENCONTRADO ]</div>
+  <h1 class="pixel">Um presente para você</h1>
+  <p class="sub">Parece que tem algo esperando por você...</p>
+  <div class="grassbar"></div>
+  <section id="intro">
+    <div class="frame">
+      <div class="frame-inner">
+        <div class="kicker" style="color:#65468b">MESA DE ENCANTAMENTOS</div>
+        <div class="book-scene"><div class="book"></div><div class="enchant-table"></div></div>
+        <p style="font-size:24px;margin:0">Um livro misterioso apareceu no seu mundo.</p>
+        <div class="inventory"><div class="slot">💎</div><div class="slot">📖</div><div class="slot">✨</div></div>
+        <button class="green" id="openBook">[ ABRIR LIVRO ]</button>
+      </div>
+    </div>
+    <button class="purple" id="musicBtn">♫ LIGAR MÚSICA</button>
+    <p class="note">Trilha ambiente original • toque para ligar ou pausar</p>
+  </section>
+  <section id="reveal" class="hidden">
+    <div class="achievement">
+      <div class="ach-icon">✦</div>
+      <div><div class="ach-label">CONQUISTA DESBLOQUEADA!</div><div class="ach-title">Meu encantamento favorito</div><div class="ach-desc">Uma conquista especial foi adicionada ao seu mundo.</div></div>
+    </div>
+    <div class="frame"><div class="frame-inner">
+      <div class="quote" style="font-size:27px;line-height:1.4">"De todos os mundos que eu poderia explorar, é com você que eu escolheria construir meu lar."</div>
+      <p style="color:#69458f;font-size:24px">♡ Eficiência V em fazer meu coração feliz ♡</p>
+    </div></div>
+    <button class="green" id="toLetter">[ LER CARTA ]</button>
+  </section>
+  <section id="letter" class="hidden">
+    <div class="book-page">
+      <div id="page1"><h2>Para você, amor ♡</h2>
+        <p>Se a vida fosse um mundo de Minecraft, acho que eu teria muita sorte de encontrar você no meio de tantos biomas.</p>
+        <p>Com você, até os dias mais comuns parecem uma aventura nova. Obrigada por deixar meus mundos mais bonitos só por fazer parte deles.</p>
+        <p>Eu gosto de pensar que carinho é um pouco como construir: a gente coloca um bloco de cada vez, com paciência, cuidado e vontade de fazer algo que dure.</p>
+      </div>
+      <div id="page2" class="hidden"><h2>Nosso mundinho ✧</h2>
+        <p>Não prometo ter sempre o mapa de tudo, nem saber todas as receitas de criação… mas quero continuar descobrindo caminhos ao seu lado.</p>
+        <p>Você é meu item raro, minha parte favorita da aventura e a pessoa com quem eu escolheria dividir até uma casinha quadrada no meio do nada.</p>
+        <p>Que a gente nunca perca a vontade de explorar, rir das nossas trapalhadas e construir lembranças bonitas.</p>
+      </div>
+      <div id="page3" class="hidden"><h2>Fim? Nunca. 💜</h2>
+        <p>Se existisse uma conquista por fazer alguém feliz, eu queria desbloqueá-la todos os dias com você.</p>
+        <p>Obrigada por ser você, amor. Gosto muito de nós e de tudo que ainda podemos construir.</p>
+        <p style="text-align:center;margin-top:25px;color:#76548b">Com carinho, de quem escolheria você em qualquer mundo. ♡</p>
+      </div>
+      <div class="page-count" id="pageNum">Página 1/3</div>
+    </div>
+    <div class="row"><button class="purple" id="prev" disabled>[ VOLTAR ]</button><button class="green" id="next">[ PRÓXIMA ]</button></div>
+  </section>
+  <footer>♡ feito com carinho, bloco por bloco ♡</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function show(id){['intro','reveal','letter'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
+$('openBook').onclick=()=>show('reveal');
+$('toLetter').onclick=()=>show('letter');
+let page=1;
+function draw(){[1,2,3].forEach(n=>$('page'+n).classList.toggle('hidden',n!==page));$('pageNum').textContent=`Página ${page}/3`;$('prev').disabled=page===1;$('next').textContent=page===3?'[ RECOMEÇAR ]':'[ PRÓXIMA ]';}
+$('next').onclick=()=>{page=page===3?1:page+1;draw()};
+$('prev').onclick=()=>{page=Math.max(1,page-1);draw()};
+/* Pequena trilha ambiente original sintetizada no navegador; não é a gravação oficial do Minecraft. */
+let ctx,gain,playing=false,timer,step=0;
+const melody=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
+function play(){if(!playing)return;let t=ctx.currentTime;let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=melody[step%8];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+.3);g.gain.exponentialRampToValueAtTime(.001,t+2.6);o.connect(g);g.connect(gain);o.start(t);o.stop(t+2.7);step++;timer=setTimeout(play,1900)}
+$('musicBtn').onclick=async()=>{if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.gain.value=.7;gain.connect(ctx.destination)}if(ctx.state==='suspended')await ctx.resume();playing=!playing;if(playing){$('musicBtn').textContent='[ PAUSAR MÚSICA ]';play()}else{clearTimeout(timer);$('musicBtn').textContent='♫ LIGAR MÚSICA'}};
+</script>
+</body></html>
